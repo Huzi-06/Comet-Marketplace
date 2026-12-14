@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2 class="page">Register</h2>
+<form method="post"><p><label>Full Name:</label><input name="name" maxlength="100" value="{{ form.get('name','') }}"></p>
+<p><label>UTD Email:</label><input name="email" maxlength="100" value="{{ form.get('email','') }}"></p>
+<p><label>Password:</label><input type="password" name="password"></p>
+<p><label>Phone (optional):</label><input name="phone_number" maxlength="20" value="{{ form.get('phone_number','') }}"></p>
+<button>Register</button></form>{% endblock %}

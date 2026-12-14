@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2 class="page">Leave Feedback</h2>
+<p>Item: {{ t.title }}<br>Rate: {{ reviewee }}</p>
+<form method="post"><p><label>Rating:</label><select name="rating"><option value="">Select Rating</option>
+{% for i in range(1,6) %}<option>{{ i }}</option>{% endfor %}</select></p>
+<p><label>Comment (optional):</label><textarea name="comment" rows="4" cols="40"></textarea></p>
+<button>Submit Feedback</button></form>{% endblock %}

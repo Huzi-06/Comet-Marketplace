@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2 class="page">Report Listing</h2><p>Listing: {{ l.title }}</p>
+<form method="post"><p><label>Reason:</label><select name="reason"><option value="">Select Reason</option>
+{% for r in reasons %}<option>{{ r }}</option>{% endfor %}</select></p>
+<p><label>Details (optional):</label><textarea name="description" rows="4" cols="40"></textarea></p>
+<button>Submit Report</button></form>{% endblock %}

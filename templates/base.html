@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comet Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="{{ url_for('index') }}">Comet<b>Market</b></a>
+<nav><a href="{{ url_for('index') }}">Browse</a>
+{% if current_user %}<a href="{{ url_for('my_listings') }}">My listings</a><a href="{{ url_for('my_offers') }}">My offers</a>
+<a href="{{ url_for('transactions') }}">Transactions</a>{% if is_admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}{% endif %}</nav>
+<div class="who">{% if current_user %}<span>{{ current_user }}</span>{% if not is_admin %}<a href="{{ url_for('create_listing') }}" class="btn-light">Post a listing</a>{% endif %}<a href="{{ url_for('logout') }}">Log out</a>
+{% else %}<a href="{{ url_for('login') }}">Log in</a><a href="{{ url_for('register') }}" class="btn-light">Register</a>{% endif %}</div>
+</div></header>
+{% block hero %}{% endblock %}
+<div class="flashes">{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}</div>
+<main>{% block content %}{% endblock %}</main>
+</body></html>

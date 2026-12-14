@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2 class="page">My Offers</h2>
+<table><tr><th>Item</th><th>Asking</th><th>My Offer</th><th>Status</th><th>Date</th></tr>
+{% for o in offers %}<tr><td><a href="{{ url_for('listing_detail', listing_id=o.listing_id) }}">{{ o.title }}</a></td>
+<td>${{ '%.2f'|format(o.price) }}</td><td>${{ '%.2f'|format(o.offer_amount) }}</td><td>{{ o.offer_status|badge }}</td><td>{{ o.offer_date }}</td></tr>
+{% else %}<tr><td colspan="5">You haven't made any offers.</td></tr>{% endfor %}</table>{% endblock %}

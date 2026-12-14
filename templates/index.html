@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block hero %}<section class="hero"><div class="wrap">
+<h2>Find it on campus.</h2><p>Textbooks, electronics and dorm gear from fellow Comets.</p>
+<form method="get" class="filters">
+<input type="search" name="search" placeholder="Search listings" value="{{ f.get('search','') }}" aria-label="Search listings">
+<select name="category_id" aria-label="Category"><option value="">All categories</option>
+{% for c in categories %}<option value="{{ c.category_id }}" {% if f.get('category_id')==c.category_id|string %}selected{% endif %}>{{ c.category_name }}</option>{% endfor %}</select>
+<input type="number" name="min_price" min="0" step="0.01" placeholder="Min $" value="{{ f.get('min_price','') }}" aria-label="Minimum price">
+<input type="number" name="max_price" min="0" step="0.01" placeholder="Max $" value="{{ f.get('max_price','') }}" aria-label="Maximum price">
+<select name="item_condition" aria-label="Condition"><option value="">Any condition</option>
+{% for c in conditions %}<option {% if f.get('item_condition')==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<button>Search</button></form></div></section>{% endblock %}
+{% block content %}
+<div class="results-head"><h3>{{ listings|length }} listing{{ '' if listings|length == 1 else 's' }}</h3>
+{% if f %}<a href="{{ url_for('index') }}">Clear filters</a>{% endif %}</div>
+<div class="grid">
+{% for l in listings %}<a class="card" href="{{ url_for('listing_detail', listing_id=l.listing_id) }}">
+<div class="tile c{{ l.category_id % 5 }}"><i class="big" style="font-style:normal">{{ l.category_name[0] }}</i><span>{{ l.category_name }}</span></div>
+<div class="card-body"><div class="row"><h4>{{ l.title }}</h4><span class="price">${{ '%.2f'|format(l.price) }}</span></div>
+<div class="meta">{{ l.item_condition|badge }}<span>{{ l.meetup_location }}</span></div></div></a>
+{% else %}<div class="empty">No listings match your search. Clear a filter, or <a href="{{ url_for('create_listing') }}">post your own</a>.</div>{% endfor %}
+</div>{% endblock %}

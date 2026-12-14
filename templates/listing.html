@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+<div class="detail"><div>
+<div class="tile c{{ l.category_id % 5 }}"><i class="big" style="font-style:normal">{{ l.category_name[0] }}</i><span>{{ l.category_name }}</span></div>
+<h2>{{ l.title }}</h2>
+<div class="meta">{{ l.status|badge }}{{ l.item_condition|badge }}</div>
+<dl class="facts"><dt>Meetup location</dt><dd>{{ l.meetup_location }}</dd><dt>Description</dt><dd>{{ l.description or 'No description provided.' }}</dd>
+<dt>Seller</dt><dd>{{ l.seller_name }}{% if stats.n %} &middot; <strong>{{ '%.1f'|format(stats.avg_rating) }} / 5</strong> ({{ stats.n }} review{{ '' if stats.n == 1 else 's' }}){% else %} &middot; No reviews yet{% endif %}</dd>
+{% if is_party %}<dt>Email</dt><dd>{{ l.seller_email }}</dd><dt>Phone</dt><dd>{{ l.seller_phone or 'Not provided' }}</dd>
+{% else %}<dt>Contact</dt><dd>Shared with the buyer after an offer is accepted.</dd>{% endif %}</dl>
+{% if reviews %}<h3 class="sec">Recent reviews of {{ l.seller_name }}</h3>
+<table><tr><th>Rating</th><th>Comment</th><th>From</th><th>Date</th></tr>
+{% for r in reviews %}<tr><td>{{ r.rating }} / 5</td><td>{{ r.comment or 'No comment' }}</td><td>{{ r.reviewer_name }}</td><td>{{ r.feedback_date.strftime('%b %d, %Y') }}</td></tr>{% endfor %}</table>{% endif %}
+{% if session.get('user_id') == l.seller_id or is_admin %}
+<p><a href="{{ url_for('edit_listing', listing_id=l.listing_id) }}"><button class="quiet" type="button">Edit listing</button></a></p>
+<form method="post" action="{{ url_for('delete_listing', listing_id=l.listing_id) }}" onsubmit="return confirm('Delete this listing?')"><button class="danger">Delete listing</button></form>{% endif %}
+{% if session.get('user_id') == l.seller_id %}
+<h3 class="sec">Offers received</h3>
+<table><tr><th>Buyer</th><th>Amount</th><th>Status</th><th></th></tr>
+{% for o in offers %}<tr><td>{{ o.buyer_name }}</td><td>${{ '%.2f'|format(o.offer_amount) }}</td><td>{{ o.offer_status|badge }}</td><td>
+{% if o.offer_status == 'pending' and l.status == 'Available' %}
+<form method="post" action="{{ url_for('respond_offer', offer_id=o.offer_id, action='accept') }}"><button>Accept</button></form>
+<form method="post" action="{{ url_for('respond_offer', offer_id=o.offer_id, action='reject') }}"><button class="danger">Reject</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4">No offers yet.</td></tr>{% endfor %}</table>{% endif %}
+</div>
+<aside class="side"><div class="panel"><div class="price">${{ '%.2f'|format(l.price) }}</div>
+{% if session.get('role') == 'student' and session.get('user_id') != l.seller_id and l.status == 'Available' %}
+<h3 style="margin-top:16px">Make an offer</h3>
+<form method="post" action="{{ url_for('make_offer', listing_id=l.listing_id) }}"><p><label for="offer_amount">Your offer ($)</label><input id="offer_amount" name="offer_amount"></p><button>Submit offer</button></form>
+{% elif not session.get('user_id') %}<p><a href="{{ url_for('login') }}">Log in</a> to make an offer.</p>{% endif %}</div>
+{% if session.get('role') == 'student' and session.get('user_id') != l.seller_id %}<p><a href="{{ url_for('report_listing', listing_id=l.listing_id) }}">Report this listing</a></p>{% endif %}
+</aside></div>{% endblock %}

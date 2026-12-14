@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h2 class="page">{{ 'Edit Listing' if mode=='edit' else 'Post Listing' }}</h2>
+<form method="post">
+<p><label>Item Title:</label><input name="title" maxlength="100" value="{{ l.get('title','') }}"></p>
+<p><label>Category:</label><select name="category_id"><option value="">Select Category</option>
+{% for c in categories %}<option value="{{ c.category_id }}" {% if l.get('category_id')|string==c.category_id|string %}selected{% endif %}>{{ c.category_name }}</option>{% endfor %}</select></p>
+<p><label>Condition:</label><select name="item_condition"><option value="">Select Condition</option>
+{% for c in conditions %}<option {% if l.get('item_condition')==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></p>
+<p><label>Price ($):</label><input name="price" value="{{ l.get('price','') }}"></p>
+<p><label>Meetup Location:</label><input name="meetup_location" maxlength="100" value="{{ l.get('meetup_location','') }}"></p>
+<p><label>Description:</label><textarea name="description" rows="4" cols="40">{{ l.get('description') or '' }}</textarea></p>
+<button>{{ 'Save Changes' if mode=='edit' else 'Post Listing' }}</button></form>{% endblock %}

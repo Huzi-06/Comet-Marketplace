@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h2 class="page">My Listings</h2>
+<table><tr><th>Item</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr>
+{% for l in listings %}<tr><td>{{ l.title }}</td><td>{{ l.category_name }}</td><td>${{ '%.2f'|format(l.price) }}</td><td>{{ l.status|badge }}</td>
+<td><a href="{{ url_for('listing_detail', listing_id=l.listing_id) }}">View</a> | <a href="{{ url_for('edit_listing', listing_id=l.listing_id) }}">Edit</a></td></tr>
+{% else %}<tr><td colspan="5">You haven't posted anything yet.</td></tr>{% endfor %}</table>{% endblock %}

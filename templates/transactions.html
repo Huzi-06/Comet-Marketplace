@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2 class="page">Transactions</h2>
+<table><tr><th>Item</th><th>Price</th><th>Buyer</th><th>Seller</th><th>Date</th><th>Contact</th><th></th></tr>
+{% for t in rows %}<tr><td>{{ t.title }}</td><td>${{ '%.2f'|format(t.offer_amount) }}</td><td>{{ t.buyer_name }}</td><td>{{ t.seller_name }}</td><td>{{ t.transaction_date }}</td>
+<td>{% if t.buyer_id == uid %}{{ t.seller_name }}<br>{{ t.seller_email }}<br>{{ t.seller_phone or 'No phone' }}{% else %}{{ t.buyer_name }}<br>{{ t.buyer_email }}<br>{{ t.buyer_phone or 'No phone' }}{% endif %}</td>
+<td>{% if t.reviewed %}Feedback sent{% else %}<a href="{{ url_for('leave_feedback', tx_id=t.transaction_id) }}">Leave Feedback</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">No completed transactions yet.</td></tr>{% endfor %}</table>{% endblock %}
