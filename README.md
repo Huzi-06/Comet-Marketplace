@@ -1,15 +1,21 @@
-# Comet Marketplace (CS 4347 Group 3)
-Requires Python 3.9+ and MySQL 8.0.16+ (CHECK constraints).
+# comet-marketplace
 
-    pip install -r requirements.txt
-    export DB_USER=root DB_PASSWORD=yourpassword      # Windows: set DB_USER=root
-    python setup_db.py      # drops/recreates DB + sample data (rerun anytime to reset)
-    python app.py           # http://127.0.0.1:5000
+Comet Marketplace was created as part of the CS 4337 class at the University of Texas at Dallas.
 
-Sample logins (password `password123`): alice@utdallas.edu, bob@utdallas.edu, admin@utdallas.edu
+## Requirements
 
-## SQL injection assignment demo (separate app)
-    python3 sqli_demo/sqli_demo.py      # http://127.0.0.1:5001 (can run alongside app.py)
-Normal search (works on both sides): title `Wireless Mouse`, seller `Bob Smith`, category `Electronics` -> 1 row.
-Injection: put `' OR '1'='1' #` in the **Listing title** field and leave seller/category blank or wrong.
-Left side returns every listing; right side returns 0 rows. (`#` starts a MySQL comment, so the seller and category checks are ignored.)
+- Python 3.9+
+- MySQL 8.0.16+
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+export DB_USER=root DB_PASSWORD=yourpassword
+python setup_db.py
+python app.py
+```
+
+Open http://127.0.0.1:5000 in your browser.
+
+`setup_db.py` drops and recreates the database, so running it again resets local data.
